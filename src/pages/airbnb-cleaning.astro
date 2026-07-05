@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout 
+  title="Airbnb Cleaning Service | Kansas City, MO | Spotless Solution Cleaning" 
+  description="Fast, reliable Airbnb turnover cleaning in Kansas City. Maximize your 5-star reviews with our professional short-term rental cleaning service."
+  lang="en"
+>
+  <Header lang="en" />
+  
+  <main>
+    <section class="landing-hero">
+      <div class="container">
+        <div class="landing-content">
+          <span class="landing-badge">For Airbnb Hosts</span>
+          <h1>Maximize Your <span>5-Star Reviews</span></h1>
+          <p class="landing-subtitle">Fast, reliable turnovers for Airbnb and vacation rental hosts in Kansas City</p>
+          
+          <div class="landing-cta">
+            <a href="#contact" class="btn btn-primary">Book Your Turnover</a>
+            <a href="tel:+18168103407" class="btn btn-secondary">📞 Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits section">
+      <div class="container">
+        <h2 class="section-title">Why Hosts Love Us</h2>
+        
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <span class="benefit-icon">⚡</span>
+            <h3>Fast Turnovers</h3>
+            <p>Same-day cleaning available. We know every hour counts for your bookings.</p>
+          </div>
+          
+          <div class="benefit-card">
+            <span class="benefit-icon">⭐</span>
+            <h3>5-Star Results</h3>
+            <p>Our checklist ensures every guest arrives to a spotless space.</p>
+          </div>
+          
+          <div class="benefit-card">
+            <span class="benefit-icon">📱</span>
+            <h3>Easy Communication</h3>
+            <p>Text us when guests leave. We handle the rest.</p>
+          </div>
+          
+          <div class="benefit-card">
+            <span class="benefit-icon">🔄</span>
+            <h3>Flexible Scheduling</h3>
+            <p>Weekly, monthly, or on-demand. We work around your bookings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checklist section">
+      <div class="container">
+        <h2 class="section-title">Our Airbnb Cleaning Checklist</h2>
+        
+        <div class="checklist-grid">
+          <div class="checklist-column">
+            <h3>Kitchen</h3>
+            <ul>
+              <li>✓ Countertops sanitized</li>
+              <li>✓ Appliances cleaned</li>
+              <li>✓ Dishes washed</li>
+              <li>✓ Floor mopped</li>
+              <li>✓ Trash emptied</li>
+            </ul>
+          </div>
+          
+          <div class="checklist-column">
+            <h3>Bedrooms</h3>
+            <ul>
+              <li>✓ Beds made</li>
+              <li>✓ Linens changed</li>
+              <li>✓ Surfaces dusted</li>
+              <li>✓ Floors vacuumed</li>
+              <li>✓ Trash emptied</li>
+            </ul>
+          </div>
+          
+          <div class="checklist-column">
+            <h3>Bathrooms</h3>
+            <ul>
+              <li>✓ Toilet cleaned</li>
+              <li>✓ Shower/tub scrubbed</li>
+              <li>✓ Sink polished</li>
+              <li>✓ Mirror cleaned</li>
+              <li>✓ Floor mopped</li>
+            </ul>
+          </div>
+          
+          <div class="checklist-column">
+            <h3>Living Areas</h3>
+            <ul>
+              <li>✓ Furniture dusted</li>
+              <li>✓ TV screen cleaned</li>
+              <li>✓ Surfaces wiped</li>
+              <li>✓ Floors vacuumed</li>
+              <li>✓ Trash emptied</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Ready for Stress-Free Turnovers?</h2>
+        <p class="section-subtitle">Contact us today and let us handle your Airbnb cleaning</p>
+        
+        <div class="contact-options">
+          <a href="tel:+18168103407" class="contact-card">
+            <span>📞</span>
+            <h3>Call Us</h3>
+            <p>(816) 810-3407</p>
+          </a>
+          
+          <a href="mailto:info@spotlesssolutioncleaning.com" class="contact-card">
+            <span>✉️</span>
+            <h3>Email Us</h3>
+            <p>info@spotlesssolutioncleaning.com</p>
+          </a>
+          
+          <a href="https://www.facebook.com/profile.php?id=100067157222526" target="_blank" class="contact-card">
+            <span>💬</span>
+            <h3>Message Us</h3>
+            <p>Facebook Messenger</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang="en" />
+</BaseLayout>
+
+<style>
+  .landing-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-secondary);
+    padding: 150px 0 100px;
+    text-align: center;
+  }
+
+  .landing-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .landing-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .landing-hero h1 span {
+    color: #FFD700;
+  }
+
+  .landing-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+  }
+
+  .landing-cta {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .landing-cta .btn-secondary {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .benefit-card {
+    text-align: center;
+    padding: 30px;
+    background: var(--color-secondary);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .benefit-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .benefit-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+  }
+
+  .checklist {
+    background: var(--color-light);
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+  }
+
+  .checklist-column {
+    background: var(--color-secondary);
+    padding: 30px;
+    border-radius: 10px;
+  }
+
+  .checklist-column h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+
+  .checklist-column ul {
+    list-style: none;
+  }
+
+  .checklist-column li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .checklist-column li:last-child {
+    border-bottom: none;
+  }
+
+  .contact {
+    background: var(--color-secondary);
+  }
+
+  .contact-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .contact-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--color-light);
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    color: var(--color-text);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+    color: var(--color-text);
+  }
+
+  .contact-card span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .contact-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+  }
+</style>

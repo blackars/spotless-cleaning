@@ -1,0 +1,221 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+
+const translations = {
+  en: {
+    title: "Request Your Free Quote",
+    subtitle: "We'd love to hear from you.",
+    phone: "Phone",
+    email: "Email",
+    serviceArea: "Service Area",
+    form: {
+      name: "Full Name",
+      phone: "Phone",
+      email: "Email",
+      serviceType: "Service Type",
+      selectService: "Select a service...",
+      message: "Message (optional)",
+      submit: "Send My Request"
+    }
+  },
+  es: {
+    title: "Solicita tu Cotización Gratis",
+    subtitle: "Nos encantaría saber de ti.",
+    phone: "Teléfono",
+    email: "Correo",
+    serviceArea: "Área de Servicio",
+    form: {
+      name: "Nombre Completo",
+      phone: "Teléfono",
+      email: "Correo",
+      serviceType: "Tipo de Servicio",
+      selectService: "Selecciona un servicio...",
+      message: "Mensaje (opcional)",
+      submit: "Enviar Mi Solicitud"
+    }
+  }
+};
+
+const t = translations[lang] || translations.en;
+---
+
+<section class="contact section" id="contact">
+  <div class="container">
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-subtitle">{t.subtitle}</p>
+    
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <h4>{t.phone}</h4>
+            <p><a href="tel:+18168103407">(816) 810-3407</a></p>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-icon">✉️</span>
+          <div>
+            <h4>{t.email}</h4>
+            <p><a href="mailto:info@spotlesssolutioncleaning.com">info@spotlesssolutioncleaning.com</a></p>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <h4>{t.serviceArea}</h4>
+            <p>Kansas City, Missouri</p>
+          </div>
+        </div>
+      </div>
+
+      <form 
+        class="contact-form" 
+        name="contact" 
+        method="POST" 
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden" style="display: none;">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+        
+        <div class="form-group">
+          <label for="name">{t.form.name}</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">{t.form.phone}</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email">{t.form.email}</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="service">{t.form.serviceType}</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>{t.form.selectService}</option>
+            <option value="residential">{lang === 'en' ? 'Residential Cleaning' : 'Limpieza Residencial'}</option>
+            <option value="commercial">{lang === 'en' ? 'Commercial Cleaning' : 'Limpieza Comercial'}</option>
+            <option value="deep">{lang === 'en' ? 'Deep Cleaning' : 'Limpieza Profunda'}</option>
+            <option value="rental">{lang === 'en' ? 'Short-Term Rental Cleaning' : 'Limpieza de Alquiler'}</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">{t.form.message}</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">{t.form.submit}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-light);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+  }
+
+  .info-item h4 {
+    color: var(--color-primary);
+    margin-bottom: 5px;
+  }
+
+  .info-item a {
+    color: var(--color-text);
+  }
+
+  .contact-form {
+    background: var(--color-secondary);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  @media (max-width: 992px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

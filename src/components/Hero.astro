@@ -1,0 +1,199 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+
+const translations = {
+  en: {
+    tagline: "Kansas City, Missouri",
+    title1: "It's not just cleaning,",
+    title2: "it's Peace of Mind.",
+    subtitle: "Professional residential & commercial cleaning services you can trust.",
+    cta1: "Request a Free Quote",
+    cta2: "Our Services",
+    offer: "Limited Offer",
+    offerTitle: "20% OFF Your First Deep Cleaning",
+    offerText: "Residential & Commercial — Kansas City, MO. Send us a message today!",
+    offerCta: "Claim Your Discount"
+  },
+  es: {
+    tagline: "Kansas City, Missouri",
+    title1: "No es solo limpieza,",
+    title2: "es Tranquilidad.",
+    subtitle: "Servicios profesionales de limpieza residencial y comercial en los que puedes confiar.",
+    cta1: "Solicitar Cotización Gratis",
+    cta2: "Nuestros Servicios",
+    offer: "Oferta Limitada",
+    offerTitle: "20% DE DESCUENTO en tu Primera Limpieza Profunda",
+    offerText: "Residencial y Comercial — Kansas City, MO. ¡Envíanos un mensaje hoy!",
+    offerCta: "Reclamar tu Descuento"
+  }
+};
+
+const t = translations[lang] || translations.en;
+---
+
+<section class="hero" id="home">
+  <div class="hero-background">
+    <img src="/images/hero.jpg" alt="Professional cleaning service" />
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="tagline">{t.tagline}</p>
+      <h1>
+        {t.title1}<br />
+        <span>{t.title2}</span>
+      </h1>
+      <p class="subtitle">{t.subtitle}</p>
+      
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">{t.cta1}</a>
+        <a href="#services" class="btn btn-secondary">{t.cta2}</a>
+      </div>
+    </div>
+
+    <div class="offer-badge">
+      <span class="offer-label">{t.offer}</span>
+      <h3>{t.offerTitle}</h3>
+      <p>{t.offerText}</p>
+      <a href="#contact" class="btn btn-primary">{t.offerCta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+
+  .hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(107, 63, 160, 0.9) 0%, rgba(107, 63, 160, 0.7) 100%);
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-text {
+    color: var(--color-secondary);
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-text h1 span {
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero-buttons .btn-secondary {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+
+  .hero-buttons .btn-secondary:hover {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+  }
+
+  .offer-badge {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .offer-label {
+    display: inline-block;
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .offer-badge h3 {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .offer-badge p {
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 992px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .offer-badge {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+</style>

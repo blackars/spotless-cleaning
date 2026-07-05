@@ -1,0 +1,137 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+
+const translations = {
+  en: {
+    sectionTitle: "What We Offer",
+    title: "Our Cleaning Services",
+    subtitle: "We bring professional-grade results to every space — residential or commercial.",
+    services: [
+      {
+        icon: "🏠",
+        title: "Residential Cleaning",
+        description: "Regular and deep cleaning for your home. We handle every room with care, precision, and the products that work."
+      },
+      {
+        icon: "🏢",
+        title: "Commercial Cleaning",
+        description: "Office spaces, retail, and business facilities. A clean workspace is a productive workspace."
+      },
+      {
+        icon: "✨",
+        title: "Deep Cleaning",
+        description: "A thorough, top-to-bottom clean for spaces that need extra attention. Perfect for move-ins, move-outs, and seasonal resets."
+      },
+      {
+        icon: "🛏️",
+        title: "Short-Term Rental Cleaning",
+        description: "Maximize your 5-star reviews. We specialize in fast, reliable turnovers for Airbnb and vacation rental hosts."
+      }
+    ]
+  },
+  es: {
+    sectionTitle: "Lo Que Ofrecemos",
+    title: "Nuestros Servicios de Limpieza",
+    subtitle: "Traemos resultados de nivel profesional a cada espacio — residencial o comercial.",
+    services: [
+      {
+        icon: "🏠",
+        title: "Limpieza Residencial",
+        description: "Limpieza regular y profunda para tu hogar. Manejamos cada habitación con cuidado, precisión y los productos que funcionan."
+      },
+      {
+        icon: "🏢",
+        title: "Limpieza Comercial",
+        description: "Espacios de oficinas, tiendas e instalaciones comerciales. Un espacio de trabajo limpio es un espacio productivo."
+      },
+      {
+        icon: "✨",
+        title: "Limpieza Profunda",
+        description: "Una limpieza exhaustiva de arriba a abajo para espacios que necesitan atención extra. Perfecta para mudanzas, mudanzas de salida y resets de temporada."
+      },
+      {
+        icon: "🛏️",
+        title: "Limpieza de Alquiler a Corto Plazo",
+        description: "Maximiza tus reseñas de 5 estrellas. Nos especializamos en cambios rápidos y confiables para anfitriones de Airbnb y vacacionales."
+      }
+    ]
+  }
+};
+
+const t = translations[lang] || translations.en;
+---
+
+<section class="services section" id="services">
+  <div class="container">
+    <p class="section-label">{t.sectionTitle}</p>
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-subtitle">{t.subtitle}</p>
+    
+    <div class="services-grid">
+      {t.services.map((service) => (
+        <div class="service-card">
+          <span class="service-icon">{service.icon}</span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--color-light);
+  }
+
+  .section-label {
+    text-align: center;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .service-card {
+    background: var(--color-secondary);
+    padding: 40px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .service-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+
+  .service-card p {
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+</style>

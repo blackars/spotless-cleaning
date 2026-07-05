@@ -1,0 +1,119 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+
+const translations = {
+  en: {
+    title: "The Experts You Trust",
+    subtitle: "With better processes for an easier, spotless home.",
+    reasons: [
+      {
+        number: "01",
+        title: "Trusted Professionals",
+        description: "Vetted, trained, and reliable. We treat your space with the same care we'd give our own."
+      },
+      {
+        number: "02",
+        title: "Flexible Scheduling",
+        description: "We work around your calendar. One-time, recurring, or on-demand — your call."
+      },
+      {
+        number: "03",
+        title: "Residential & Commercial",
+        description: "From studio apartments to commercial offices, we scale to your needs."
+      },
+      {
+        number: "04",
+        title: "Peace of Mind Guarantee",
+        description: "Not satisfied? We come back. No questions asked. Your satisfaction is the standard."
+      }
+    ]
+  },
+  es: {
+    title: "Los Expertos en los Que Confías",
+    subtitle: "Con mejores procesos para un hogar más fácil y limpio.",
+    reasons: [
+      {
+        number: "01",
+        title: "Profesionales de Confianza",
+        description: "Verificados, capacitados y confiables. Tratamos tu espacio con el mismo cuidado que daríamos al nuestro."
+      },
+      {
+        number: "02",
+        title: "Horarios Flexibles",
+        description: "Trabajamos según tu calendario. Una vez, recurrente o bajo demanda — tú decides."
+      },
+      {
+        number: "03",
+        title: "Residencial y Comercial",
+        description: "Desde apartamentos studios hasta oficinas comerciales, nos adaptamos a tus necesidades."
+      },
+      {
+        number: "04",
+        title: "Garantía de Tranquilidad",
+        description: "¿No estás satisfecho? Regresamos. Sin preguntas. Tu satisfacción es el estándar."
+      }
+    ]
+  }
+};
+
+const t = translations[lang] || translations.en;
+---
+
+<section class="why-us section">
+  <div class="container">
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-subtitle">{t.subtitle}</p>
+    
+    <div class="reasons-grid">
+      {t.reasons.map((reason) => (
+        <div class="reason-card">
+          <span class="reason-number">{reason.number}</span>
+          <h3>{reason.title}</h3>
+          <p>{reason.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-us {
+    background: var(--color-secondary);
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .reason-card {
+    padding: 30px;
+    border-left: 4px solid var(--color-primary);
+    background: var(--color-light);
+    border-radius: 0 10px 10px 0;
+  }
+
+  .reason-number {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+  }
+
+  .reason-card h3 {
+    color: var(--color-text);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .reason-card p {
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+</style>

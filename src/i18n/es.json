@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "gallery": "Galería",
+    "contact": "Contacto",
+    "getQuote": "Cotizar"
+  },
+  "hero": {
+    "tagline": "Kansas City, Missouri",
+    "title1": "No es solo limpieza,",
+    "title2": "es Tranquilidad.",
+    "subtitle": "Servicios profesionales de limpieza residencial y comercial en los que puedes confiar.",
+    "cta1": "Solicitar Cotización Gratis",
+    "cta2": "Nuestros Servicios",
+    "offer": "Oferta Limitada",
+    "offerTitle": "20% DE DESCUENTO en tu Primera Limpieza Profunda",
+    "offerText": "Residencial y Comercial — Kansas City, MO. ¡Envíanos un mensaje hoy!",
+    "offerCta": "Reclamar tu Descuento"
+  },
+  "services": {
+    "sectionTitle": "Lo Que Ofrecemos",
+    "title": "Nuestros Servicios de Limpieza",
+    "subtitle": "Traemos resultados de nivel profesional a cada espacio — residencial o comercial.",
+    "residential": {
+      "title": "Limpieza Residencial",
+      "description": "Limpieza regular y profunda para tu hogar. Manejamos cada habitación con cuidado, precisión y los productos que funcionan."
+    },
+    "commercial": {
+      "title": "Limpieza Comercial",
+      "description": "Espacios de oficinas, tiendas e instalaciones comerciales. Un espacio de trabajo limpio es un espacio productivo."
+    },
+    "deep": {
+      "title": "Limpieza Profunda",
+      "description": "Una limpieza exhaustiva de arriba a abajo para espacios que necesitan atención extra. Perfecta para mudanzas, mudanzas de salida y resets de temporada."
+    },
+    "rental": {
+      "title": "Limpieza de Alquiler a Corto Plazo",
+      "description": "Maximiza tus reseñas de 5 estrellas. Nos especializamos en cambios rápidos y confiables para anfitriones de Airbnb y vacacionales."
+    }
+  },
+  "gallery": {
+    "title": "La Diferencia Spotless",
+    "subtitle": "Resultados reales de trabajos reales. Mira cómo se ve un espacio impecable."
+  },
+  "whyUs": {
+    "title": "Los Expertos en los Que Confías",
+    "subtitle": "Con mejores procesos para un hogar más fácil y limpio.",
+    "trusted": {
+      "title": "Profesionales de Confianza",
+      "description": "Verificados, capacitados y confiables. Tratamos tu espacio con el mismo cuidado que daríamos al nuestro."
+    },
+    "flexible": {
+      "title": "Horarios Flexibles",
+      "description": "Trabajamos según tu calendario. Una vez, recurrente o bajo demanda — tú decides."
+    },
+    "both": {
+      "title": "Residencial y Comercial",
+      "description": "Desde apartamentos studios hasta oficinas comerciales, nos adaptamos a tus necesidades."
+    },
+    "guarantee": {
+      "title": "Garantía de Tranquilidad",
+      "description": "¿No estás satisfecho? Regresamos. Sin preguntas. Tu satisfacción es el estándar."
+    }
+  },
+  "contact": {
+    "title": "Solicita tu Cotización Gratis",
+    "subtitle": "Nos encantaría saber de ti.",
+    "phone": "Teléfono",
+    "email": "Correo",
+    "serviceArea": "Área de Servicio",
+    "form": {
+      "name": "Nombre Completo",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "serviceType": "Tipo de Servicio",
+      "selectService": "Selecciona un servicio...",
+      "message": "Mensaje (opcional)",
+      "submit": "Enviar Mi Solicitud"
+    }
+  },
+  "footer": {
+    "copyright": "© 2025 Spotless Solution Cleaning. Kansas City, MO. Todos los derechos reservados."
+  }
+}

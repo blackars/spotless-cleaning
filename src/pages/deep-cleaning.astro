@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout 
+  title="Deep Cleaning Service | Kansas City, MO | Spotless Solution Cleaning" 
+  description="Thorough deep cleaning for homes in Kansas City. Top-to-bottom cleaning for move-ins, move-outs, and seasonal resets. Get 20% off your first deep clean!"
+  lang="en"
+>
+  <Header lang="en" />
+  
+  <main>
+    <section class="landing-hero">
+      <div class="container">
+        <div class="landing-content">
+          <span class="landing-badge">✨ Limited Time Offer</span>
+          <h1>Get Your Home <span>Spotlessly Clean</span></h1>
+          <p class="landing-subtitle">Thorough, top-to-bottom deep cleaning for spaces that need extra attention</p>
+          
+          <div class="offer-box">
+            <span class="offer-text">20% OFF</span>
+            <p>Your First Deep Cleaning</p>
+          </div>
+          
+          <div class="landing-cta">
+            <a href="#contact" class="btn btn-primary">Schedule Your Deep Clean</a>
+            <a href="tel:+18168103407" class="btn btn-secondary">📞 Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="included section">
+      <div class="container">
+        <h2 class="section-title">What's Included in Our Deep Cleaning</h2>
+        
+        <div class="included-grid">
+          <div class="included-column">
+            <h3>Kitchen</h3>
+            <ul>
+              <li>✓ Inside oven cleaning</li>
+              <li>✓ Inside refrigerator cleaning</li>
+              <li>✓ Cabinet fronts wiped</li>
+              <li>✓ Countertops sanitized</li>
+              <li>✓ Backsplash deep cleaned</li>
+              <li>✓ Floor deep cleaned</li>
+            </ul>
+          </div>
+          
+          <div class="included-column">
+            <h3>Bathrooms</h3>
+            <ul>
+              <li>✓ Tile grout scrubbed</li>
+              <li>✓ Shower door deep cleaned</li>
+              <li>✓ Toilet inside & out</li>
+              <li>✓ Vanity deep cleaned</li>
+              <li>✓ Fixtures polished</li>
+              <li>✓ Floor sanitized</li>
+            </ul>
+          </div>
+          
+          <div class="included-column">
+            <h3>Living Areas</h3>
+            <ul>
+              <li>✓ Baseboards cleaned</li>
+              <li>✓ Light fixtures dusted</li>
+              <li>✓ Window sills wiped</li>
+              <li>✓ Door frames cleaned</li>
+              <li>✓ Air vents dusted</li>
+              <li>✓ Floor deep cleaned</li>
+            </ul>
+          </div>
+          
+          <div class="included-column">
+            <h3>Bedrooms</h3>
+            <ul>
+              <li>✓ Under bed cleaned</li>
+              <li>✓ Closets organized</li>
+              <li>✓ Dust all surfaces</li>
+              <li>✓ Window treatments dusted</li>
+              <li>✓ Floor deep cleaned</li>
+              <li>✓ Light switches cleaned</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="perfect-for section">
+      <div class="container">
+        <h2 class="section-title">Perfect For</h2>
+        
+        <div class="perfect-grid">
+          <div class="perfect-card">
+            <span class="perfect-icon">🏠</span>
+            <h3>Move-In Cleaning</h3>
+            <p>Start fresh in your new home with a thorough deep clean before you unpack.</p>
+          </div>
+          
+          <div class="perfect-card">
+            <span class="perfect-icon">📦</span>
+            <h3>Move-Out Cleaning</h3>
+            <p>Get your security deposit back with a spotless move-out cleaning.</p>
+          </div>
+          
+          <div class="perfect-card">
+            <span class="perfect-icon">🍂</span>
+            <h3>Seasonal Reset</h3>
+            <p>Spring cleaning or holiday prep — we'll get your home ready.</p>
+          </div>
+          
+          <div class="perfect-card">
+            <span class="perfect-icon">🎉</span>
+            <h3>Special Events</h3>
+            <p>Hosting a party or gathering? Let us handle the cleaning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Ready for a Deep Clean?</h2>
+        <p class="section-subtitle">Contact us today and get 20% off your first deep cleaning</p>
+        
+        <div class="contact-options">
+          <a href="tel:+18168103407" class="contact-card">
+            <span>📞</span>
+            <h3>Call Us</h3>
+            <p>(816) 810-3407</p>
+          </a>
+          
+          <a href="mailto:info@spotlesssolutioncleaning.com" class="contact-card">
+            <span>✉️</span>
+            <h3>Email Us</h3>
+            <p>info@spotlesssolutioncleaning.com</p>
+          </a>
+          
+          <a href="https://www.facebook.com/profile.php?id=100067157222526" target="_blank" class="contact-card">
+            <span>💬</span>
+            <h3>Message Us</h3>
+            <p>Facebook Messenger</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang="en" />
+</BaseLayout>
+
+<style>
+  .landing-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-secondary);
+    padding: 150px 0 100px;
+    text-align: center;
+  }
+
+  .landing-badge {
+    display: inline-block;
+    background: #FFD700;
+    color: var(--color-text);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .landing-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .landing-hero h1 span {
+    color: #FFD700;
+  }
+
+  .landing-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+  }
+
+  .offer-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px 40px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 30px;
+  }
+
+  .offer-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #FFD700;
+  }
+
+  .offer-box p {
+    margin-top: 5px;
+  }
+
+  .landing-cta {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .landing-cta .btn-secondary {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+
+  .included {
+    background: var(--color-light);
+  }
+
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .included-column {
+    background: var(--color-secondary);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .included-column h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+
+  .included-column ul {
+    list-style: none;
+  }
+
+  .included-column li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .included-column li:last-child {
+    border-bottom: none;
+  }
+
+  .perfect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .perfect-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--color-secondary);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .perfect-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .perfect-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+  }
+
+  .contact {
+    background: var(--color-secondary);
+  }
+
+  .contact-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .contact-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--color-light);
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    color: var(--color-text);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+    color: var(--color-text);
+  }
+
+  .contact-card span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .contact-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+  }
+</style>

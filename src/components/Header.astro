@@ -1,0 +1,151 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+
+const translations = {
+  en: {
+    home: "Home",
+    services: "Services",
+    gallery: "Gallery",
+    contact: "Contact",
+    getQuote: "Get a Quote"
+  },
+  es: {
+    home: "Inicio",
+    services: "Servicios",
+    gallery: "Galería",
+    contact: "Contacto",
+    getQuote: "Cotizar"
+  }
+};
+
+const t = translations[lang] || translations.en;
+const otherLang = lang === 'en' ? 'es' : 'en';
+const otherLangUrl = lang === 'en' ? '/es/' : '/';
+---
+
+<header class="header">
+  <div class="container header-content">
+    <a href={lang === 'en' ? '/' : '/es/'} class="logo">
+      <img src="/images/logo.png" alt="Spotless Solution Cleaning" />
+    </a>
+    
+    <nav class="nav">
+      <a href={`#home`}>{t.home}</a>
+      <a href={`#services`}>{t.services}</a>
+      <a href={`#gallery`}>{t.gallery}</a>
+      <a href={`#contact`}>{t.contact}</a>
+      <a href={`#contact`} class="btn btn-primary">{t.getQuote}</a>
+    </nav>
+
+    <a href={otherLangUrl} class="lang-switch">
+      {otherLang === 'en' ? 'EN' : 'ES'}
+    </a>
+
+    <button class="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo img {
+    height: 50px;
+    width: auto;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav a {
+    color: var(--color-text);
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .nav a:hover {
+    color: var(--color-primary);
+  }
+
+  .lang-switch {
+    padding: 8px 12px;
+    border: 2px solid var(--color-primary);
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .mobile-menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: var(--color-text);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 20px;
+      gap: 15px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav.active {
+      display: flex;
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const nav = document.querySelector('.nav');
+  
+  mobileMenuBtn?.addEventListener('click', () => {
+    nav?.classList.toggle('active');
+  });
+</script>

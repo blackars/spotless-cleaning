@@ -1,9 +1,15 @@
 ---
+// Hero.astro
+// Sección principal del sitio con hero image y CTAs
+
 interface Props {
   lang?: string;
 }
 
 const { lang = "en" } = Astro.props;
+
+// URL base para GitHub Pages
+const baseUrl = import.meta.env.BASE_URL;
 
 const translations = {
   en: {
@@ -37,7 +43,7 @@ const t = translations[lang] || translations.en;
 
 <section class="hero" id="home">
   <div class="hero-background">
-    <img src="/images/hero.jpg" alt="Professional cleaning service" />
+    <img src={`${baseUrl}/images/hero.jpg`} alt="Professional cleaning service" />
     <div class="hero-overlay"></div>
   </div>
   

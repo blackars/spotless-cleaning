@@ -1,9 +1,17 @@
 ---
+// ContactForm.astro
+// Formulario de contacto que usa Formspree para procesar envíos
+// Configuración: https://formspree.io/
+// IMPORTANTE: Reemplaza YOUR_FORM_ID con tu ID de Formspree real
+
 interface Props {
   lang?: string;
 }
 
 const { lang = "en" } = Astro.props;
+
+// URL base para GitHub Pages
+const baseUrl = import.meta.env.BASE_URL;
 
 const translations = {
   en: {
@@ -75,17 +83,28 @@ const t = translations[lang] || translations.en;
         </div>
       </div>
 
+      <!-- 
+        Formulario usando Formspree
+        Para configurar:
+        1. Crea cuenta en https://formspree.io/
+        2. Crea un nuevo form y obtén tu Form ID
+        3. Reemplaza YOUR_FORM_ID abajo con tu ID real
+        4. El campo _next redirige al usuario después del envío
+      -->
       <form 
         class="contact-form" 
-        name="contact" 
-        method="POST" 
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+        accept-charset="UTF-8"
       >
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="hidden" style="display: none;">
-          <label>Don't fill this out: <input name="bot-field" /></label>
-        </p>
+        <!-- Campo para redirección después del envío -->
+        <input type="hidden" name="_next" value={`https://blackars.github.io${baseUrl}/gracias.html`} />
+        
+        <!-- Campo honeypot anti-spam (no visible) -->
+        <input type="text" name="_gotcha" style="display:none" />
+        
+        <!-- Campo para Subject del email -->
+        <input type="hidden" name="_subject" value="Nueva solicitud de cotización - Spotless Solution Cleaning" />
         
         <div class="form-group">
           <label for="name">{t.form.name}</label>

@@ -1,9 +1,15 @@
 ---
+// Footer.astro
+// Componente de pie de página con información de contacto y redes sociales
+
 interface Props {
   lang?: string;
 }
 
 const { lang = "en" } = Astro.props;
+
+// URL base para GitHub Pages
+const baseUrl = import.meta.env.BASE_URL;
 
 const translations = {
   en: {
@@ -21,7 +27,7 @@ const t = translations[lang] || translations.en;
   <div class="container">
     <div class="footer-content">
       <div class="footer-logo">
-        <img src="/images/logo.png" alt="Spotless Solution Cleaning" />
+        <img src={`${baseUrl}/images/logo.png`} alt="Spotless Solution Cleaning" />
       </div>
       
       <div class="footer-info">

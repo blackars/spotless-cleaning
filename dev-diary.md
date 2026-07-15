@@ -2,9 +2,10 @@
 
 ## Project Overview
 - **Client:** Spotless Solution Cleaning (Kansas City, MO)
-- **Domain:** spotlesssolutioncleaning.com
+- **Domain:** spotlesssolutioncleaning.com (temporal: blackars.github.io/spotless-cleaning)
 - **Framework:** Astro
-- **Hosting:** Netlify (free tier)
+- **Hosting:** GitHub Pages (free)
+- **Forms:** Formspree (free, 50 submissions/month)
 - **Email:** Cloudflare Email Routing (free)
 - **Budget:** $0
 
@@ -36,27 +37,12 @@
 
 #### What was done:
 - Initialized Astro project with TypeScript
-- Created folder structure:
-  ```
-  /
-  ├── public/images/          # Static images
-  ├── src/
-  │   ├── components/         # Reusable components
-  │   ├── layouts/           # Page layouts
-  │   ├── i18n/              # Translation files
-  │   └── pages/             # Page files
-  │       ├── index.astro    # Main page (EN)
-  │       ├── es/            # Spanish pages
-  │       ├── airbnb-cleaning.astro
-  │       ├── deep-cleaning.astro
-  │       └── move-out-cleaning.astro
-  ├── netlify.toml           # Netlify config
-  └── dev-diary.md           # This file
-  ```
+- Created folder structure
 
 #### Decisions made:
 - Using Astro for static site generation (fast, SEO-friendly)
-- Netlify for hosting (free tier, forms included)
+- GitHub Pages for hosting (free, auto-deploy via GitHub Actions)
+- Formspree for form handling (free tier)
 - Cloudflare for email forwarding (free)
 - i18n via route prefix (/es/) for simplicity
 
@@ -70,7 +56,7 @@
 - Added services section (4 cards)
 - Created gallery section (before/after)
 - Built "Why Choose Us" section
-- Added contact form with Netlify Forms
+- Added contact form with Formspree
 - Implemented responsive design
 
 #### Components created:
@@ -80,7 +66,7 @@
 - `Services.astro` - Service cards
 - `Gallery.astro` - Before/after images
 - `WhyChooseUs.astro` - Trust indicators
-- `ContactForm.astro` - Netlify form
+- `ContactForm.astro` - Formspree form
 
 ---
 
@@ -95,7 +81,7 @@
 - Hero section with relevant imagery
 - Benefits specific to the service
 - CTA buttons
-- Contact form
+- Contact options
 - Social proof section
 
 ---
@@ -117,83 +103,79 @@
 
 ---
 
-### [2026-07-04] - Netlify Configuration
+### [2026-07-15] - Migration to GitHub Pages
 
 #### What was done:
-- Created netlify.toml
-- Configured build settings
-- Enabled Netlify Forms
-- Set up redirects
+- Removed Netlify configuration (netlify.toml)
+- Updated `astro.config.mjs` for GitHub Pages:
+  ```javascript
+  site: 'https://blackars.github.io',
+  base: '/spotless-cleaning',
+  ```
+- Created GitHub Actions workflow (`.github/workflows/deploy.yml`)
+- Updated all components to use `import.meta.env.BASE_URL` for paths
+- Created thank you page (`/gracias`)
+- Updated README.md with GitHub Pages instructions
 
-#### Build settings:
-- Build command: `npm run build`
-- Publish directory: `dist`
+#### Components updated:
+- `Header.astro` - Added base path to logo and language switcher
+- `Footer.astro` - Added base path to logo
+- `Hero.astro` - Added base path to hero image
+- `Gallery.astro` - Added base path to gallery images
+- `ContactForm.astro` - Replaced Netlify Forms with Formspree
+
+#### Formspree configuration:
+- Form action: `https://formspree.io/f/YOUR_FORM_ID`
+- Anti-spam honeypot field included
+- Custom subject line for emails
+- Redirect to `/gracias.html` after submission
 
 ---
 
-### [2026-07-04] - Cloudflare Email Setup
+### [2026-07-15] - Formspree Setup
 
 #### What was done:
-- Documented Cloudflare setup process
-- Created email routing rules
+- Replaced Netlify Forms with Formspree in `ContactForm.astro`
+- Added anti-spam honeypot field
+- Added custom subject line
+- Added redirect to thank you page
 
-#### Email forwarding:
-- `info@spotlesssolutioncleaning.com` → client's personal email
-- `reservas@spotlesssolutioncleaning.com` → client's personal email (optional)
+#### Configuration needed:
+1. Create account at https://formspree.io/
+2. Create new form
+3. Get Form ID
+4. Replace `YOUR_FORM_ID` in `ContactForm.astro`
 
 ---
 
-### [2026-07-04] - Build & Test
+### [2026-07-15] - Thank You Page
+
+#### What was done:
+- Created `/gracias` page
+- Shows confirmation message after form submission
+- Includes call-to-action to call or return to home
+- Responsive design
+
+---
+
+### [2026-07-15] - Build & Test
 
 #### What was done:
 - Installed all dependencies
 - Successfully built the project with `npm run build`
-- Generated 6 pages:
+- Generated 7 pages:
   - `/` (main page - English)
   - `/es/` (main page - Spanish)
   - `/airbnb-cleaning/` (landing page)
   - `/es/airbnb-cleaning/` (landing page - Spanish)
   - `/deep-cleaning/` (landing page)
   - `/move-out-cleaning/` (landing page)
+  - `/gracias/` (thank you page)
 
 #### Build output:
 - Build time: ~2 seconds
 - Output directory: `dist/`
 - Static generation (SSG)
-
-#### Project structure:
-```
-spotless-cleaning/
-├── public/
-│   └── images/           # Image assets (need to add real images)
-├── src/
-│   ├── components/       # Reusable Astro components
-│   │   ├── Header.astro
-│   │   ├── Footer.astro
-│   │   ├── Hero.astro
-│   │   ├── Services.astro
-│   │   ├── Gallery.astro
-│   │   ├── WhyChooseUs.astro
-│   │   └── ContactForm.astro
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   ├── i18n/
-│   │   ├── en.json       # English translations
-│   │   └── es.json       # Spanish translations
-│   └── pages/
-│       ├── index.astro
-│       ├── airbnb-cleaning.astro
-│       ├── deep-cleaning.astro
-│       ├── move-out-cleaning.astro
-│       └── es/
-│           ├── index.astro
-│           └── airbnb-cleaning.astro
-├── netlify.toml
-├── astro.config.mjs
-├── package.json
-├── tsconfig.json
-└── dev-diary.md
-```
 
 ---
 
@@ -201,8 +183,8 @@ spotless-cleaning/
 
 ### High Priority:
 - [ ] Replace placeholder images with real client photos
+- [ ] Configure Formspree (replace YOUR_FORM_ID)
 - [ ] Add Google Analytics tracking code
-- [ ] Configure custom domain in Netlify
 - [ ] Set up Cloudflare DNS and email routing
 
 ### Medium Priority:
@@ -222,17 +204,34 @@ spotless-cleaning/
 ## Important Notes for Developers
 
 ### Image Placeholders
-All images currently use placeholder files. Look for `PLACEHOLDER` in filenames.
+All images currently use placeholder files.
 To replace:
 1. Add new image to `public/images/`
 2. Update the import in the relevant component
 3. Run `npm run build` to verify
 
 ### Form Handling
-Forms use Netlify Forms. To test:
-1. Deploy to Netlify
-2. Submit test form
-3. Check Netlify dashboard for submissions
+Forms use Formspree. To configure:
+1. Create account at https://formspree.io/
+2. Create new form
+3. Get Form ID
+4. Replace `YOUR_FORM_ID` in `src/components/ContactForm.astro`
+5. Test form submission
+
+### Base Path
+This project uses a base path for GitHub Pages:
+```javascript
+// astro.config.mjs
+site: 'https://blackars.github.io',
+base: '/spotless-cleaning',
+```
+
+All internal URLs use `import.meta.env.BASE_URL`:
+```javascript
+const baseUrl = import.meta.env.BASE_URL;
+// Use: `${baseUrl}/images/logo.png`
+// NOT: `/images/logo.png`
+```
 
 ### i18n
 To add new translation:
@@ -248,6 +247,25 @@ To add new translation:
 --color-text: #333333;         /* Dark gray */
 --color-light: #F5F5F5;        /* Light gray */
 ```
+
+---
+
+## Deployment
+
+### GitHub Pages (Current)
+- Repository: https://github.com/blackars/spotless-cleaning
+- URL: https://blackars.github.io/spotless-cleaning/
+- Auto-deploys on push to `main` branch
+
+### When Ready for Custom Domain
+1. Update `astro.config.mjs`:
+   ```javascript
+   site: 'https://spotlesssolutioncleaning.com',
+   base: '',
+   ```
+2. Update `ContactForm.astro` redirect URL
+3. Add custom domain in GitHub repository Settings → Pages
+4. Configure DNS records
 
 ---
 

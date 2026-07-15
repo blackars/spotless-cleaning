@@ -1,9 +1,15 @@
 ---
+// Gallery.astro
+// Sección de galería con imágenes antes/después
+
 interface Props {
   lang?: string;
 }
 
 const { lang = "en" } = Astro.props;
+
+// URL base para GitHub Pages
+const baseUrl = import.meta.env.BASE_URL;
 
 const translations = {
   en: {
@@ -18,10 +24,11 @@ const translations = {
 
 const t = translations[lang] || translations.en;
 
+// Imágenes con base path para GitHub Pages
 const images = [
-  { src: "/images/fridge_before_after.jpg", alt: "Fridge cleaning before and after" },
-  { src: "/images/scents.jpg", alt: "Our cleaning scents" },
-  { src: "/images/hero.jpg", alt: "Professional cleaning result" }
+  { src: `${baseUrl}/images/fridge_before_after.jpg`, alt: "Fridge cleaning before and after" },
+  { src: `${baseUrl}/images/scents.jpg`, alt: "Our cleaning scents" },
+  { src: `${baseUrl}/images/hero.jpg`, alt: "Professional cleaning result" }
 ];
 ---
 

@@ -1,9 +1,15 @@
 ---
+// Header.astro
+// Componente de navegación con soporte para i18n y base path de GitHub Pages
+
 interface Props {
   lang?: string;
 }
 
 const { lang = "en" } = Astro.props;
+
+// URL base para GitHub Pages
+const baseUrl = import.meta.env.BASE_URL;
 
 const translations = {
   en: {
@@ -24,21 +30,23 @@ const translations = {
 
 const t = translations[lang] || translations.en;
 const otherLang = lang === 'en' ? 'es' : 'en';
-const otherLangUrl = lang === 'en' ? '/es/' : '/';
+// URLs con base path para GitHub Pages
+const otherLangUrl = lang === 'en' ? `${baseUrl}/es/` : `${baseUrl}/`;
+const homeUrl = lang === 'en' ? `${baseUrl}/` : `${baseUrl}/es/`;
 ---
 
 <header class="header">
   <div class="container header-content">
-    <a href={lang === 'en' ? '/' : '/es/'} class="logo">
-      <img src="/images/logo.png" alt="Spotless Solution Cleaning" />
+    <a href={homeUrl} class="logo">
+      <img src={`${baseUrl}/images/logo.png`} alt="Spotless Solution Cleaning" />
     </a>
     
     <nav class="nav">
-      <a href={`#home`}>{t.home}</a>
-      <a href={`#services`}>{t.services}</a>
-      <a href={`#gallery`}>{t.gallery}</a>
-      <a href={`#contact`}>{t.contact}</a>
-      <a href={`#contact`} class="btn btn-primary">{t.getQuote}</a>
+      <a href="#home">{t.home}</a>
+      <a href="#services">{t.services}</a>
+      <a href="#gallery">{t.gallery}</a>
+      <a href="#contact">{t.contact}</a>
+      <a href="#contact" class="btn btn-primary">{t.getQuote}</a>
     </nav>
 
     <a href={otherLangUrl} class="lang-switch">
